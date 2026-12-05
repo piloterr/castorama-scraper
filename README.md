@@ -177,14 +177,14 @@ Example response from the API reference, abridged — real values depend on the 
 | `rating` | number |  |
 | `currency` | string |  |
 | `in_stock` | boolean |  |
-| `was_price` | object |  |
+| `was_price` | null |  |
 | `description` | string |  |
 | `review_count` | integer |  |
 | `price_display` | string |  |
 | `specifications[]` | object[] |  |
 | `specifications[].name` | string |  |
 | `specifications[].value` | string |  |
-| `was_price_display` | object |  |
+| `was_price_display` | null |  |
 
 ## Castorama Search API
 
@@ -322,11 +322,11 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].rating` | number |  |
 | `results[].currency` | string |  |
 | `results[].position` | integer |  |
-| `results[].was_price` | object |  |
+| `results[].was_price` | null |  |
 | `results[].unit_price` | number |  |
 | `results[].review_count` | integer |  |
 | `results[].price_display` | string |  |
-| `results[].was_price_display` | object |  |
+| `results[].was_price_display` | null |  |
 | `results[].unit_price_display` | string |  |
 | `pagination` | object |  |
 | `pagination.next` | string |  |
