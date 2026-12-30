@@ -14,7 +14,7 @@ public class ProductExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.castorama.fr/mastic-bain-et-cuisine-rubson-blanc-280ml/5410091628840_CAFR.prd");
+        String query = "query=" + enc("https://www.castorama.fr/mastic-bain-et-cuisine-blanc-rubson-280-ml/5410091628840_CAFR.prd");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/castorama/product?" + query))

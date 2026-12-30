@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php search.php
 
 $params = http_build_query([
-    'query' => 'joint-silicone',
+    'query' => 'joint silicone',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/castorama/search?' . $params);

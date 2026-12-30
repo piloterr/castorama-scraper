@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.castorama.fr/mastic-bain-et-cuisine-rubson-blanc-280ml/5410091628840_CAFR.prd");
+    "query=" + Uri.EscapeDataString("https://www.castorama.fr/mastic-bain-et-cuisine-blanc-rubson-280-ml/5410091628840_CAFR.prd");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/castorama/product?" + query);
 var body = await response.Content.ReadAsStringAsync();

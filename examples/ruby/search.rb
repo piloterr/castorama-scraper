@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/castorama/search")
-uri.query = URI.encode_www_form('query' => 'joint-silicone')
+uri.query = URI.encode_www_form('query' => 'joint silicone')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

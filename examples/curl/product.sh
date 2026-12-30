@@ -5,4 +5,4 @@ set -euo pipefail
 
 curl -sS --fail-with-body -G "https://api.piloterr.com/v2/castorama/product" \
   -H "x-api-key: ${PILOTERR_API_KEY}" \
-  --data-urlencode query=https://www.castorama.fr/mastic-bain-et-cuisine-rubson-blanc-280ml/5410091628840_CAFR.prd
+  --data-urlencode query=https://www.castorama.fr/mastic-bain-et-cuisine-blanc-rubson-280-ml/5410091628840_CAFR.prd

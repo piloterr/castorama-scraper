@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node product.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.castorama.fr/mastic-bain-et-cuisine-rubson-blanc-280ml/5410091628840_CAFR.prd",
+  "query": "https://www.castorama.fr/mastic-bain-et-cuisine-blanc-rubson-280-ml/5410091628840_CAFR.prd",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/castorama/product?${params}`, {

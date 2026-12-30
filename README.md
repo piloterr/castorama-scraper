@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Castorama Scraper API by Piloterr – scrape Castorama data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=castorama-scraper"><img src="images/banner.png" alt="Castorama Scraper API by Piloterr – scrape Castorama data as JSON" width="100%"></a>
 </p>
 
 # Castorama Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=castorama-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Castorama Scraper API** lets you extract public data from Castorama as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Castorama Product API** — Read one Castorama product from its URL.
-- **Castorama Search API** — Search Castorama by keyword or search URL and page the DIY listings.
+- **Castorama Product API** — Get a Castorama product from its URL: EAN, brand, price, previous price, stock, rating, images and specifications, to follow offers.
+- **Castorama Search API** — Search Castorama by keyword or listing URL and get DIY products with EAN, price, unit price, rating and page totals.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Castorama Product API](#castorama-product-api) | `/v2/castorama/product` | 100 | Read one Castorama product from its URL. You get price, brand, and specifications. |
-| [Castorama Search API](#castorama-search-api) | `/v2/castorama/search` | 100 | Search Castorama by keyword or search URL and page the DIY listings. Cards include title, price, and product link. |
+| [Castorama Product API](#castorama-product-api) | `/v2/castorama/product` | 100 | Get a Castorama product from its URL |
+| [Castorama Search API](#castorama-search-api) | `/v2/castorama/search` | 100 | Search Castorama by keyword or listing URL and get DIY products with EAN, price, unit price, rating and page totals. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=castorama-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Castorama Product API
 
-Read one Castorama product from its URL. You get price, brand, and specifications.
+Get a Castorama product from its URL: EAN, brand, price, previous price, stock, rating, images and specifications, to follow offers.
 
 `GET | POST https://api.piloterr.com/v2/castorama/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Castorama product from its URL. You get price, brand, and specification
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Product URL ending in `_CAFR.prd`. |
+| `query` | string | ✅ | URL of a product page on www.castorama.fr ending in .prd. A keyword, a search URL or a category URL returns 400. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/castorama/product",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.castorama.fr/mastic-bain-et-cuisine-rubson-blanc-280ml/5410091628840_CAFR.prd",
+        "query": "https://www.castorama.fr/mastic-bain-et-cuisine-blanc-rubson-280-ml/5410091628840_CAFR.prd",
     },
     timeout=120,
 )
@@ -91,7 +91,7 @@ type CastoramaProduct = {
   rating?: number;
   currency?: string;
   in_stock?: boolean;
-  was_price?: unknown;
+  was_price?: number;
   description?: string;
   review_count?: number;
   price_display?: string;
@@ -103,7 +103,7 @@ type CastoramaProduct = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.castorama.fr/mastic-bain-et-cuisine-rubson-blanc-280ml/5410091628840_CAFR.prd",
+  "query": "https://www.castorama.fr/mastic-bain-et-cuisine-blanc-rubson-280-ml/5410091628840_CAFR.prd",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/castorama/product?${params}`, {
@@ -124,7 +124,7 @@ POST https://api.piloterr.com/v2/castorama/product
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.castorama.fr/mastic-bain-et-cuisine-rubson-blanc-280ml/5410091628840_CAFR.prd"}
+{"query": "https://www.castorama.fr/mastic-bain-et-cuisine-blanc-rubson-280-ml/5410091628840_CAFR.prd"}
 ```
 </details>
 
@@ -135,13 +135,13 @@ Example response from the API reference, abridged — real values depend on the 
 ```json
 {
   "ean": "5410091628840",
-  "url": "https://www.castorama.fr/mastic-bain-et-cuisine-rubson-blanc-280ml/5410091628840_CAFR.prd",
-  "name": "Mastic bain et cuisine Rubson blanc 280ml",
+  "url": "https://www.castorama.fr/mastic-bain-et-cuisine-blanc-rubson-280-ml/5410091628840_CAFR.prd",
+  "name": "Mastic bain et cuisine blanc, Rubson 280 ml",
   "brand": "Rubson",
   "price": 10.9,
   "images": [
-    "https://media.castorama.fr/is/image/Castorama/mastic-bain-et-cuisine-rubson-blanc-280ml~5410091628840_30c_FR_CF",
-    "https://media.castorama.fr/is/image/Castorama/mastic-bain-et-cuisine-rubson-blanc-280ml~5410091628840_30t_FR_CF"
+    "https://media.castorama.fr/is/image/Castorama/mastic-bain-et-cuisine-blanc-rubson-280-ml~5410091628840_30c_FR_CF",
+    "https://media.castorama.fr/is/image/Castorama/mastic-bain-et-cuisine-blanc-rubson-280-ml~5410091628840_30t_FR_CF"
   ],
   "rating": 4.5,
   "currency": "EUR",
@@ -168,27 +168,27 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `ean` | string |  |
-| `url` | string |  |
-| `name` | string |  |
-| `brand` | string |  |
-| `price` | number |  |
-| `images` | string[] |  |
-| `rating` | number |  |
-| `currency` | string |  |
-| `in_stock` | boolean |  |
-| `was_price` | null |  |
-| `description` | string |  |
-| `review_count` | integer |  |
-| `price_display` | string |  |
-| `specifications[]` | object[] |  |
+| `ean` | string | EAN barcode of the product. |
+| `url` | string | URL of the product page. |
+| `name` | string | Product title. |
+| `brand` | string | Brand listed in the specifications. |
+| `price` | number | Current price. |
+| `images` | string[] | Product image URLs. |
+| `rating` | number | Average customer rating out of 5. |
+| `currency` | string | Currency code of the price. |
+| `in_stock` | boolean | Whether the page declares the product in stock. |
+| `was_price` | number | Previous crossed-out price, or null. |
+| `description` | string | Product description. |
+| `review_count` | integer | Number of customer reviews. |
+| `price_display` | string | Current price in French format. |
+| `specifications[]` | object[] | Technical characteristics, each with name and value. |
 | `specifications[].name` | string |  |
 | `specifications[].value` | string |  |
-| `was_price_display` | null |  |
+| `was_price_display` | null | Previous price in French format, or null. |
 
 ## Castorama Search API
 
-Search Castorama by keyword or search URL and page the DIY listings. Cards include title, price, and product link.
+Search Castorama by keyword or listing URL and get DIY products with EAN, price, unit price, rating and page totals.
 
 `GET | POST https://api.piloterr.com/v2/castorama/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -196,8 +196,8 @@ Search Castorama by keyword or search URL and page the DIY listings. Cards inclu
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword, or a Castorama listing URL (`/search` or a `.cat` category). |
-| `page` | number | — | Page from 1. Sent as ?page= on the listing. |
+| `query` | string | ✅ | Keyword, or a castorama.fr URL of a /search page or a .cat category page. |
+| `page` | number | — | Page of results, starting at 1. It replaces any page number written in the URL. |
 
 ### Python example
 
@@ -210,7 +210,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/castorama/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "joint-silicone",
+        "query": "joint silicone",
     },
     timeout=120,
 )
@@ -250,7 +250,7 @@ type CastoramaSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "joint-silicone",
+  "query": "joint silicone",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/castorama/search?${params}`, {
@@ -271,7 +271,7 @@ POST https://api.piloterr.com/v2/castorama/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "joint-silicone"}
+{"query": "joint silicone"}
 ```
 </details>
 
@@ -284,9 +284,9 @@ Example response from the API reference, abridged — real values depend on the 
   "results": [
     {
       "ean": "5410091628840",
-      "url": "https://www.castorama.fr/mastic-bain-et-cuisine-rubson-blanc-280ml/5410091628840_CAFR.prd",
-      "name": "Mastic bain et cuisine Rubson blanc 280ml",
-      "image": "https://media.castorama.fr/is/image/Castorama/mastic-bain-et-cuisine-rubson-blanc-280ml~5410091628840_30c_FR_CF",
+      "url": "https://www.castorama.fr/mastic-bain-et-cuisine-blanc-rubson-280-ml/5410091628840_CAFR.prd",
+      "name": "Mastic bain et cuisine blanc, Rubson 280 ml",
+      "image": "https://media.castorama.fr/is/image/Castorama/mastic-bain-et-cuisine-blanc-rubson-280-ml~5410091628840_30c_FR_CF",
       "price": 10.9,
       "rating": 4.5,
       "currency": "EUR",
@@ -297,14 +297,30 @@ Example response from the API reference, abridged — real values depend on the 
       "price_display": "10,90 €",
       "was_price_display": null,
       "unit_price_display": "38,93 € / L"
+    },
+    {
+      "ean": "3178040407893",
+      "url": "https://www.castorama.fr/mastic-rubson-sanitaire-salle-de-bains-saine-mastic-blanc-cartouche-280ml/3178040407893_CAFR.prd",
+      "name": "Mastic Rubson Sanitaire Salle de bains Saine Mastic blanc cartouche 280ml",
+      "image": "https://media.castorama.fr/is/image/Castorama/mastic-rubson-sanitaire-salle-de-bains-saine-mastic-blanc-cartouche-280ml~3178040407893_10c…",
+      "price": 12.9,
+      "rating": 4.33,
+      "currency": "EUR",
+      "position": 2,
+      "was_price": null,
+      "unit_price": null,
+      "review_count": 6,
+      "price_display": "12,90 €",
+      "was_price_display": null,
+      "unit_price_display": null
     }
   ],
   "pagination": {
-    "next": "https://www.castorama.fr/search?term=joint-silicone&page=2",
+    "next": "https://www.castorama.fr/search?term=joint+silicone&page=2",
     "page": 1,
-    "per_page": 48,
-    "total_pages": 189,
-    "total_results": 9050
+    "per_page": 53,
+    "total_pages": 188,
+    "total_results": 8998
   }
 }
 ```
@@ -313,7 +329,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Products of the page: position, ean, name, url, image, price, was_price, currency, unit price, rating, review_count. |
 | `results[].ean` | string |  |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
@@ -328,7 +344,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].price_display` | string |  |
 | `results[].was_price_display` | null |  |
 | `results[].unit_price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next page URL. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -362,7 +378,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Castorama plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Castorama plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=castorama-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -378,7 +394,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/castorama/product` **100**, `/v2/castorama/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/castorama/product` **100**, `/v2/castorama/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=castorama-scraper) for plans.
 
 ### What data does the Castorama API return?
 
@@ -421,20 +437,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=castorama-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=castorama-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=castorama-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=castorama-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Castorama is a trademark of its respective owner. This repository is not affiliated with or endorsed by Castorama. Examples are released under the MIT license.</sub>
